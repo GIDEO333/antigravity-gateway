@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sentence-transformers
+einops
+pydantic
+transformers<4.48.0

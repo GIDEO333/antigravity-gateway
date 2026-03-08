@@ -1,0 +1,11 @@
+services:
+  jina-embeddings:
+    build: ./jina-server
+    container_name: antigravity-semantic-router
+    ports:
+      - "8080:8080"
+    environment:
+      - MODEL_ID=jinaai/jina-embeddings-v3
+    volumes:
+      - ./data:/root/.cache/huggingface
+    restart: unless-stopped

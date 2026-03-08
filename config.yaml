@@ -1,0 +1,51 @@
+model_list:
+  # ── Cloud models (pakai API key resmi) ───────────────────────────
+
+  # Gemini 2.5 Pro = model yang sama dipakai Antigravity IDE
+  - model_name: gemini
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_key: "os.environ/GEMINI_KEY"
+
+  # Gemini Flash — cepat dan murah untuk task ringan
+  - model_name: fast
+    litellm_params:
+      model: gemini/gemini-2.0-flash
+      api_key: "os.environ/GEMINI_KEY"
+
+  # Claude Opus 4.5 via Anthropic (model premium Antigravity)
+  - model_name: claude
+    litellm_params:
+      model: anthropic/claude-opus-4-5
+      api_key: "os.environ/ANTHROPIC_KEY"
+
+  # OpenRouter — multi-model, satu API key (opsional)
+  - model_name: openrouter
+    litellm_params:
+      model: openrouter/google/gemini-2.5-pro
+      api_key: "os.environ/OPENROUTER_KEY"
+      api_base: "https://openrouter.ai/api/v1"
+
+  # Alias "antigravity" → forward ke gemini (seamless dengan Opensky config)
+  - model_name: antigravity
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_key: "os.environ/GEMINI_KEY"
+
+# ── Router settings ──────────────────────────────────────────────
+router_settings:
+  num_retries: 2
+  timeout: 60
+  fallbacks:
+    - fast: ["gemini"]
+    - gemini: ["openrouter"]
+
+# ── Auth & API key ───────────────────────────────────────────────
+general_settings:
+  master_key: "sk-opensky-local"   # API key untuk OpenClaw
+  disable_spend_logs: false
+
+# ── Server ──────────────────────────────────────────────────────
+litellm_settings:
+  set_verbose: false
+  json_logs: false
